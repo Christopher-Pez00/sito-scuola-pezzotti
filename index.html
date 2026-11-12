@@ -1,16 +1,171 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sito Scuola Pezzotti</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#22130e">
+  <title>Sito Scuola Pezzotti</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Georgia, "Times New Roman", serif;
+      background: #22130e;
+      color: #ffedce;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+      position: relative;
+      padding: clamp(1rem, 5vw, 4rem);
+      background: radial-gradient(ellipse at 50% 24%, #754322, #24140e 72%);
+    }
+
+    .scaffali {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at center, #2b160f 12%, transparent 95%),
+        linear-gradient(180deg, #1b100a77, #1b100a26 45%, #1b100aea),
+        repeating-linear-gradient(0deg, #180d09 0 8px, #724526 8px 14px,
+          #382015 14px 24px, transparent 24px 144px, #1b100abf 144px 165px),
+        repeating-linear-gradient(90deg, #53261e 0 19px, #27170e 19px 22px,
+          #42402a 22px 50px, #28180e 50px 54px, #674629 54px 69px,
+          #2b190f 69px 72px, #37433a 72px 96px, #27170e 96px 101px,
+          #633126 101px 132px, #27170e 132px 136px);
+    }
+
+    main {
+      position: relative;
+      width: min(100%, 52rem);
+      padding: clamp(2rem, 7vw, 5rem) clamp(1rem, 5vw, 4rem);
+      text-align: center;
+      border: 1px solid #a77648;
+      border-radius: 12rem 12rem 1rem 1rem / 4rem 4rem 1rem 1rem;
+      background: radial-gradient(ellipse at 50% 0%, #673c26, #351e15 62%, #261610);
+      box-shadow: 0 1.5rem 5rem #110904ba, 0 0 4rem #eaa15227,
+        inset 0 0 0 5px #361e14, inset 0 0 0 6px #98663c80;
+    }
+
+    .ornamento {
+      color: #f7c674;
+      font-size: 1.6rem;
+      text-shadow: 0 0 1.1rem #ffb34a;
+    }
+
+    h1 {
+      margin: .75rem 0;
+      font-weight: 400;
+      font-size: clamp(2.15rem, 7vw, 4.6rem);
+      line-height: 1.03;
+      text-wrap: balance;
+    }
+
+    p {
+      color: #eed0ac;
+      font-size: clamp(1rem, 3vw, 1.2rem);
+      line-height: 1.6;
+      margin: 1.1rem auto 2.2rem;
+      max-width: 34ch;
+    }
+
+    nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      width: min(100%, 34rem);
+      margin-inline: auto;
+    }
+
+    .pergamena {
+      display: grid;
+      place-items: center;
+      min-height: 4.4rem;
+      padding: .85rem 1rem;
+      color: #3a2113;
+      background:
+        radial-gradient(ellipse at 30% 18%, #fff2ca, transparent 70%),
+        radial-gradient(ellipse at 88% 100%, #ac6937a0, transparent 62%),
+        linear-gradient(90deg, #c58b49, #f0d49a 12%, #f0d49a 88%, #bd8044);
+      border: 1px solid #a26634;
+      border-radius: 12px 7px 13px 6px / 6px 12px 8px 12px;
+      outline: 1px solid #6e422c80;
+      outline-offset: -6px;
+      box-shadow: inset 0 0 12px #864b2a80, 0 .5rem 1rem #180d0a88;
+      font-size: 1.15rem;
+      font-weight: bold;
+      text-decoration: none;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .pergamena:hover, .pergamena:focus-visible {
+      transform: translateY(-3px);
+      box-shadow: inset 0 0 12px #864b2a80, 0 0 1.3rem #ffc36775;
+    }
+
+    .pergamena:focus-visible {
+      outline: 2px solid #fff0c8;
+      outline-offset: 4px;
+    }
+
+    .scintilla {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      color: #ffd88c;
+      font-size: var(--size, .85rem);
+      text-shadow: 0 0 .7rem #ffb347, 0 0 1.2rem #ffb347;
+      opacity: .65;
+      pointer-events: none;
+      animation: scintillio 5s ease-in-out infinite alternate;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes scintillio {
+      from { opacity: .25; transform: translateY(6px) scale(.8); }
+      to { opacity: .9; transform: translateY(-6px) scale(1.15); }
+    }
+
+    @media (max-width: 35rem) {
+      nav { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scintilla { animation: none; }
+      .pergamena { transition: none; }
+      .pergamena:hover, .pergamena:focus-visible { transform: none; }
+    }
+  </style>
 </head>
 <body>
-    <h1>Benvenuto nel mio sito per la scuola!</h1>
+  <div class="scaffali" aria-hidden="true">
+    <span class="scintilla" style="--x:9%; --y:20%; --delay:-1s">✦</span>
+    <span class="scintilla" style="--x:19%; --y:11%; --delay:-3s; --size:.55rem">✧</span>
+    <span class="scintilla" style="--x:78%; --y:13%; --delay:-2s">✧</span>
+    <span class="scintilla" style="--x:91%; --y:30%; --delay:-4s">✦</span>
+    <span class="scintilla" style="--x:8%; --y:74%; --delay:-2s">✧</span>
+    <span class="scintilla" style="--x:94%; --y:79%; --delay:-1s">✦</span>
+  </div>
 
-    <!-- Sostituisci "https://esempio.it" con il tuo link -->
-    <a href="http://192.168.112.225/CRUD/" target="_blank">
-        <button type="button">Vai al sito</button>
-    </a>
+  <main>
+    <div class="ornamento" aria-hidden="true">✧ ✦ ✧</div>
+    <h1>Benvenuto nel mio sito per la scuola!</h1>
+    <p>Accomodati tra gli scaffali e scegli quale progetto aprire.</p>
+
+    <nav aria-label="Progetti scolastici">
+      <!-- Sostituisci i due indirizzi di esempio con i tuoi link. -->
+      <a class="pergamena" href="http://192.168.112.225/" target="_blank" rel="noopener noreferrer">Vai al mio XAMPP</a>
+      <a class="pergamena" href="http://192.168.112.225/CRUD" target="_blank" rel="noopener noreferrer">Apri il secondo progetto</a>
+    </nav>
+  </main>
 </body>
 </html>
